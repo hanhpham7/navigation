@@ -289,7 +289,8 @@
     }
 
     .aila-mobile-actions,
-    .aila-mobile-search-panel {
+    .aila-mobile-search-panel,
+    .aila-mobile-account {
       display: none;
     }
 
@@ -540,14 +541,6 @@
       display: block;
     }
 
-    .aila-header.logged-out .aila-main-nav-logged-in {
-      display: none;
-    }
-
-    .aila-header.logged-out .aila-main-nav-logged-out {
-      display: block;
-    }
-
     .aila-main-nav-logged-in {
       display: block;
     }
@@ -742,8 +735,34 @@
         display: none;
       }
 
-      .aila-account {
+      .aila-mobile-account {
+        display: block;
+      }
+
+      .aila-header.logged-out .aila-mobile-account {
         display: none;
+      }
+
+      .aila-mobile-account .aila-account-trigger {
+        width: 100%;
+        height: auto;
+        justify-content: space-between;
+        padding: 13px 4px;
+      }
+
+      .aila-mobile-account .aila-dropdown {
+        position: static;
+        width: 100%;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .aila-main-nav .aila-dropdown a {
+        color: #334155;
+        padding: 7px 4px;
+        font-size: 13px;
+        font-weight: 500;
       }
 
       .aila-login-btn {
@@ -809,13 +828,8 @@
         padding: 8px 16px 16px;
       }
 
-      .aila-header.mobile-menu-open .aila-main-nav-logged-in,
-      .aila-header.logged-out.mobile-menu-open .aila-main-nav-logged-out {
+      .aila-header.mobile-menu-open .aila-main-nav-logged-in {
         display: block;
-      }
-
-      .aila-header.logged-out.mobile-menu-open .aila-main-nav-logged-in {
-        display: none;
       }
 
       .aila-main-nav ul {
@@ -861,6 +875,10 @@
       .aila-research-menu-grid {
         grid-template-columns: 1fr;
         gap: 0;
+      }
+
+      .aila-about-menu .aila-research-menu-grid {
+        grid-template-columns: 1fr;
       }
 
       .aila-research-menu-column {
@@ -1036,6 +1054,7 @@
         <!-- Main Navigation - Logged In -->
         <nav class="aila-main-nav aila-main-nav-logged-in" aria-label="Primary navigation">
           <ul>
+            <li class="aila-mobile-account"></li>
             <li class="aila-nav-item">
               <a href="#" aria-haspopup="true">Research</a>
               <div class="aila-research-menu">
@@ -1382,6 +1401,23 @@
       const heroImage = document.querySelector(".hero-image");
       const mobileSearchButton = document.querySelector(".aila-mobile-search");
       const mobileMenuButton = document.querySelector(".aila-mobile-menu");
+      const account = document.querySelector(".aila-account");
+      const mobileAccount = document.querySelector(".aila-mobile-account");
+      const desktopAccountParent = account.parentElement;
+      const mobileLayout = window.matchMedia("(max-width: 900px)");
+
+      function placeAccountMenu() {
+        dropdown.classList.remove("is-open");
+        accountButton.setAttribute("aria-expanded", "false");
+        if (mobileLayout.matches) {
+          mobileAccount.appendChild(account);
+        } else {
+          desktopAccountParent.insertBefore(account, loginBtn);
+        }
+      }
+
+      placeAccountMenu();
+      mobileLayout.addEventListener("change", placeAccountMenu);
 
       // Account menu toggle
       accountButton.addEventListener("click", function (event) {
@@ -1393,8 +1429,6 @@
 
       // Close dropdown when clicking outside
       document.addEventListener("click", function (event) {
-        const account = document.querySelector(".aila-account");
-
         if (!account.contains(event.target)) {
           dropdown.classList.remove("is-open");
           accountButton.setAttribute("aria-expanded", "false");
