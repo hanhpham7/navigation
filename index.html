@@ -790,6 +790,13 @@
         cursor: pointer;
       }
 
+      .aila-mobile-actions .aila-icon-btn {
+        display: flex;
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+      }
+
       .aila-mobile-action svg {
         width: 22px;
         height: 22px;
@@ -852,6 +859,28 @@
         padding: 13px 4px;
         font-size: 14px;
         font-weight: 600;
+      }
+
+      .aila-nav-item > a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .aila-nav-item > a::after {
+        content: "";
+        flex: 0 0 6px;
+        height: 6px;
+        margin-right: 3px;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg);
+        transition: transform 0.15s ease;
+      }
+
+      .aila-nav-item.is-open > a::after {
+        transform: rotate(225deg);
       }
 
       .aila-research-menu {
@@ -949,7 +978,7 @@
             </div>
 
             <!-- Help Center -->
-            <button class="aila-icon-btn" type="button" title="Help Center" aria-label="Help Center">
+            <button class="aila-icon-btn aila-help-btn" type="button" title="Help Center" aria-label="Help Center">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"></circle>
                 <path d="M9.1 9a3 3 0 1 1 5.8 1c-.5 1.4-2.1 1.8-2.6 3"></path>
@@ -959,7 +988,7 @@
             </button>
 
             <!-- AILA Shop -->
-            <button class="aila-icon-btn" type="button" title="AILA Shop" aria-label="AILA Shop">
+            <button class="aila-icon-btn aila-shop-btn" type="button" title="AILA Shop" aria-label="AILA Shop">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="9" cy="21" r="1"></circle>
                 <circle cx="20" cy="21" r="1"></circle>
@@ -1048,7 +1077,7 @@
 
         <div class="aila-mobile-search-panel">
           <label for="mobile-site-search" class="visually-hidden">Search AILA.org</label>
-          <input id="mobile-site-search" type="search" placeholder="Search AILA.org" />
+          <input id="mobile-site-search" type="search" placeholder="Search AILA, articles, cases, and more" />
         </div>
 
         <!-- Main Navigation - Logged In -->
@@ -1401,23 +1430,40 @@
       const heroImage = document.querySelector(".hero-image");
       const mobileSearchButton = document.querySelector(".aila-mobile-search");
       const mobileMenuButton = document.querySelector(".aila-mobile-menu");
+      const mobileActions = document.querySelector(".aila-mobile-actions");
+      const helpButton = document.querySelector(".aila-help-btn");
+      const shopButton = document.querySelector(".aila-shop-btn");
       const account = document.querySelector(".aila-account");
       const mobileAccount = document.querySelector(".aila-mobile-account");
       const desktopAccountParent = account.parentElement;
       const mobileLayout = window.matchMedia("(max-width: 900px)");
+      const navigationLinks = document.querySelectorAll(".aila-main-nav .aila-nav-item > a");
 
-      function placeAccountMenu() {
+      function placeResponsiveControls() {
         dropdown.classList.remove("is-open");
         accountButton.setAttribute("aria-expanded", "false");
+        navigationLinks.forEach(function (link) {
+          if (mobileLayout.matches) {
+            link.setAttribute("role", "button");
+            link.setAttribute("aria-expanded", String(link.parentElement.classList.contains("is-open")));
+            link.removeAttribute("aria-haspopup");
+          } else {
+            link.removeAttribute("role");
+            link.removeAttribute("aria-expanded");
+            link.setAttribute("aria-haspopup", "true");
+          }
+        });
         if (mobileLayout.matches) {
           mobileAccount.appendChild(account);
+          mobileActions.insertBefore(helpButton, mobileMenuButton);
         } else {
           desktopAccountParent.insertBefore(account, loginBtn);
+          desktopAccountParent.insertBefore(helpButton, shopButton);
         }
       }
 
-      placeAccountMenu();
-      mobileLayout.addEventListener("change", placeAccountMenu);
+      placeResponsiveControls();
+      mobileLayout.addEventListener("change", placeResponsiveControls);
 
       // Account menu toggle
       accountButton.addEventListener("click", function (event) {
@@ -1460,11 +1506,18 @@
         mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
       });
 
-      document.querySelectorAll(".aila-main-nav .aila-nav-item > a").forEach(function (link) {
+      navigationLinks.forEach(function (link) {
         link.addEventListener("click", function (event) {
-          if (window.matchMedia("(max-width: 900px)").matches) {
+          if (mobileLayout.matches) {
             event.preventDefault();
-            link.parentElement.classList.toggle("is-open");
+            const isOpen = link.parentElement.classList.toggle("is-open");
+            link.setAttribute("aria-expanded", String(isOpen));
+          }
+        });
+        link.addEventListener("keydown", function (event) {
+          if (mobileLayout.matches && event.key === " ") {
+            event.preventDefault();
+            link.click();
           }
         });
       });
