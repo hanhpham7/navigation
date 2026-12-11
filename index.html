@@ -13,6 +13,18 @@
       box-sizing: border-box;
     }
 
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     body {
       margin: 0;
       font-family: "Public Sans", Arial, sans-serif;
@@ -196,21 +208,6 @@
       box-shadow: 0 0 0 2px rgba(125, 211, 252, 0.45);
     }
 
-    .aila-lawyer-link {
-      color: white;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 28px;
-      white-space: nowrap;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .aila-lawyer-link:hover,
-    .aila-lawyer-link:focus-visible {
-      color: #bae6fc;
-    }
-
     /* =========================
        UTILITY ICON BUTTONS
     ========================= */
@@ -289,6 +286,11 @@
 
     .aila-account-trigger:hover {
       color: #bae6fd;
+    }
+
+    .aila-mobile-actions,
+    .aila-mobile-search-panel {
+      display: none;
     }
 
     .aila-account-trigger svg {
@@ -538,6 +540,14 @@
       display: block;
     }
 
+    .aila-header.logged-out .aila-main-nav-logged-in {
+      display: none;
+    }
+
+    .aila-header.logged-out .aila-main-nav-logged-out {
+      display: block;
+    }
+
     .aila-main-nav-logged-in {
       display: block;
     }
@@ -673,30 +683,199 @@
     ========================= */
 
     @media (max-width: 900px) {
+      .mockup-page {
+        padding: 16px 12px;
+      }
+
+      .mockup-heading {
+        margin-bottom: 12px;
+      }
+
+      .mockup-heading h1 {
+        font-size: 20px;
+        line-height: 1.2;
+      }
+
+      .site-frame {
+        border-radius: 18px;
+      }
+
+      .promo-bar {
+        padding: 10px 16px;
+        border-radius: 18px 18px 0 0;
+        font-size: 12px;
+      }
+
+      .aila-header {
+        grid-template-columns: 82px minmax(0, 1fr);
+        grid-template-rows: 64px auto;
+        border-radius: 0 0 18px 18px;
+      }
+
+      .aila-logo {
+        padding: 8px 4px 8px 12px;
+      }
+
+      .aila-logo img {
+        height: 48px;
+      }
+
       .aila-utility-bar {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-        padding-left: 20px;
+        grid-row: 1;
+        grid-column: 2;
+        align-items: center;
+        flex-direction: row;
+        gap: 8px;
+        padding: 8px 12px 8px 4px;
       }
 
       .aila-utility-right {
-        flex-wrap: wrap;
-        justify-content: flex-start;
+        gap: 6px;
+        justify-content: flex-end;
       }
 
       .aila-search {
-        width: 230px;
-        flex-basis: 230px;
-        margin-left: 0;
+        display: none;
       }
 
-      .aila-lawyer-link {
-        line-height: 28px;
+      .aila-icon-btn {
+        display: none;
+      }
+
+      .aila-account {
+        display: none;
+      }
+
+      .aila-login-btn {
+        height: 36px;
+        padding: 0 12px;
+        font-size: 13px;
+      }
+
+      .aila-mobile-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .aila-mobile-action {
+        width: 36px;
+        height: 36px;
+        border: 0;
+        background: transparent;
+        color: white;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .aila-mobile-action svg {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+        stroke-width: 2;
+        fill: none;
+      }
+
+      .aila-mobile-search-panel {
+        display: none;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        padding: 10px 16px 14px;
+        background: #1C2A5F;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .aila-header.mobile-search-open .aila-mobile-search-panel {
+        display: block;
+      }
+
+      .aila-mobile-search-panel input {
+        width: 100%;
+        height: 42px;
+        border: 0;
+        border-radius: 4px;
+        padding: 0 14px;
+        font-size: 14px;
+      }
+
+      .aila-main-nav {
+        display: none;
+        grid-column: 1 / -1;
+        grid-row: 3;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        padding: 8px 16px 16px;
+      }
+
+      .aila-header.mobile-menu-open .aila-main-nav-logged-in,
+      .aila-header.logged-out.mobile-menu-open .aila-main-nav-logged-out {
+        display: block;
+      }
+
+      .aila-header.logged-out.mobile-menu-open .aila-main-nav-logged-in {
+        display: none;
       }
 
       .aila-main-nav ul {
-        overflow-x: auto;
+        display: block;
+        height: auto;
+        max-height: calc(100vh - 180px);
+        overflow-y: auto;
+      }
+
+      .aila-main-nav li {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .aila-main-nav li:last-child {
+        border-bottom: 0;
+      }
+
+      .aila-main-nav a {
+        display: block;
+        padding: 13px 4px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .aila-research-menu {
+        position: static;
+        display: none;
+        width: 100%;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: #f8fafc;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding: 8px 12px 12px;
+      }
+
+      .aila-nav-item.is-open .aila-research-menu {
+        display: block;
+      }
+
+      .aila-research-menu-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .aila-research-menu-column {
+        margin-bottom: 8px;
+      }
+
+      .aila-research-menu-heading {
+        color: #0C1744;
+        font-size: 12px;
+      }
+
+      .aila-research-menu-column a {
+        padding: 7px 4px;
+        color: #334155;
+        font-size: 13px;
       }
 
       .hero {
@@ -750,8 +929,6 @@
                 <path d="m20 20-4-4"></path>
               </svg>
             </div>
-
-            <a class="aila-lawyer-link" href="#">Find an Immigration Lawyer</a>
 
             <!-- Help Center -->
             <button class="aila-icon-btn" type="button" title="Help Center" aria-label="Help Center">
@@ -832,7 +1009,28 @@
               Log In
             </button>
 
+            <div class="aila-mobile-actions">
+              <button class="aila-mobile-action aila-mobile-search" type="button" aria-label="Open search" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-4-4"></path>
+                </svg>
+              </button>
+              <button class="aila-mobile-action aila-mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7h16"></path>
+                  <path d="M4 12h16"></path>
+                  <path d="M4 17h16"></path>
+                </svg>
+              </button>
+            </div>
+
           </div>
+        </div>
+
+        <div class="aila-mobile-search-panel">
+          <label for="mobile-site-search" class="visually-hidden">Search AILA.org</label>
+          <input id="mobile-site-search" type="search" placeholder="Search AILA.org" />
         </div>
 
         <!-- Main Navigation - Logged In -->
@@ -995,12 +1193,10 @@
                   </div>
                   <div class="aila-research-menu-column">
                     <p class="aila-research-menu-heading">AILA Sites</p>
-                    <a href="#">AILA Blog</a>
                     <a href="#">AILALink</a>
                     <a href="#">American Immigration Council</a>
                     <a href="#">Career Center</a>
                     <a href="#">eLearning</a>
-                    <a href="#">Find an Immigration Lawyer</a>
                     <a href="#">Message Center</a>
                     <a href="#">Shop</a>
                   </div>
@@ -1117,12 +1313,10 @@
                   </div>
                   <div class="aila-research-menu-column">
                     <p class="aila-research-menu-heading">AILA Sites</p>
-                    <a href="#">AILA Blog</a>
                     <a href="#">AILALink</a>
                     <a href="#">American Immigration Council</a>
                     <a href="#">Career Center</a>
                     <a href="#">eLearning</a>
-                    <a href="#">Find an Immigration Lawyer</a>
                     <a href="#">Message Center</a>
                     <a href="#">Shop</a>
                   </div>
@@ -1166,6 +1360,7 @@
               <li>Help Center and AILA Shop use white utility icons with hover text.</li>
               <li>Hello, Molly opens a structured My AILA dropdown.</li>
               <li>The hamburger menu is removed from the desktop header.</li>
+              <li>At mobile widths, search and navigation open as compact header panels.</li>
               <li>Click 'Log In' to see the logged-in state</li>
               <li>Under the 'Hello, Molly' menu, click 'Log Out' to see the logged-out state</li>
             </ul>
@@ -1185,6 +1380,8 @@
       const logoutLink = document.querySelector(".aila-logout");
       const loginBtn = document.querySelector(".aila-login-btn");
       const heroImage = document.querySelector(".hero-image");
+      const mobileSearchButton = document.querySelector(".aila-mobile-search");
+      const mobileMenuButton = document.querySelector(".aila-mobile-menu");
 
       // Account menu toggle
       accountButton.addEventListener("click", function (event) {
@@ -1210,6 +1407,32 @@
           dropdown.classList.remove("is-open");
           accountButton.setAttribute("aria-expanded", "false");
         }
+      });
+
+      mobileSearchButton.addEventListener("click", function () {
+        const isOpen = header.classList.toggle("mobile-search-open");
+        header.classList.remove("mobile-menu-open");
+        mobileMenuButton.setAttribute("aria-expanded", "false");
+        mobileSearchButton.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) {
+          document.querySelector("#mobile-site-search").focus();
+        }
+      });
+
+      mobileMenuButton.addEventListener("click", function () {
+        const isOpen = header.classList.toggle("mobile-menu-open");
+        header.classList.remove("mobile-search-open");
+        mobileSearchButton.setAttribute("aria-expanded", "false");
+        mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.querySelectorAll(".aila-main-nav .aila-nav-item > a").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          if (window.matchMedia("(max-width: 900px)").matches) {
+            event.preventDefault();
+            link.parentElement.classList.toggle("is-open");
+          }
+        });
       });
 
       // Handle logout
